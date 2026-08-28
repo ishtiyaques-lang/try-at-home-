@@ -1,0 +1,135 @@
+const AGENTS = {
+  yogesh: {
+    name:"Yogesh_R", initials:"YR", color:"#16a34a",
+    cq:97, audits:12, ncf:0, totalErrors:4,
+    params:{open:0, prob:1, sales:1, ss:1, close:1, fu:0},
+    aois:[
+      {cat:"ss", label:"Soft Skills", text:"Soft Skills — flagged in 1 of 12 calls this month. Example: on a \"TAH Request\" call, personalization - taking Cx name atleast 3 times max 4. Focus on this consistently across calls."},
+      {cat:"close", label:"Closing", text:"Closing — flagged in 1 of 12 calls this month. Example: on a \"TAH Request\" call, tagged corretly and Systems are updated. Focus on this consistently across calls."},
+      {cat:"sales", label:"Sales Closure", text:"Sales Closure — flagged in 1 of 12 calls this month. Example: on a \"TAH Request\" call, jewellery Recommendation/ Offer Alternatives. Focus on this consistently across calls."},
+      {cat:"prob", label:"Probing", text:"Probing — flagged in 1 of 12 calls this month. Example: on a \"TAH Request\" call, one view Probing. Focus on this consistently across calls."},
+    ],
+    cases:[
+      {query:"Order Status", score:100, comment:"Good work!!"},
+      {query:"TAH Request", score:95, comment:"AOI — Soft Skills: Personalization - taking Cx name atleast 3 times max 4."},
+      {query:"TAH Request", score:100, comment:"Good work!!"},
+      {query:"TAH Request", score:100, comment:"Good work!!"},
+      {query:"TAH Request", score:98, comment:"AOI — Closing: Tagged corretly and Systems are updated."},
+      {query:"TAH Request", score:85, comment:"AOI — Sales Closure: Jewellery Recommendation/ Offer Alternatives."},
+      {query:"TAH Request", score:100, comment:"Good work!!"},
+      {query:"TAH Request", score:100, comment:"Good work!!"},
+      {query:"TAH Request", score:100, comment:"Good work!!"},
+      {query:"TAH Request", score:85, comment:"AOI — Probing: One view Probing."},
+      {query:"Jewellery Selection", score:100, comment:"Good work!!"},
+      {query:"Jewellery Selection", score:100, comment:"Good work!!"},
+    ],
+    paramCaseMap:{open:[], prob:[9], sales:[5], ss:[1], close:[4], fu:[]}
+  },
+  salven: {
+    name:"Salven_R", initials:"SR", color:"#0891b2",
+    cq:92, audits:12, ncf:0, totalErrors:13,
+    params:{open:2, prob:1, sales:1, ss:7, close:2, fu:0},
+    aois:[
+      {cat:"ss", label:"Soft Skills", text:"Soft Skills — flagged in 7 of 12 calls this month. Example: on a \"Order Status\" call, personalization - taking Cx name atleast 3 times max 4. Focus on this consistently across calls."},
+      {cat:"close", label:"Closing", text:"Closing — flagged in 2 of 12 calls this month. Example: on a \"Order Status\" call, further Assistance. Focus on this consistently across calls."},
+      {cat:"open", label:"Opening", text:"Opening — flagged in 2 of 12 calls this month. Example: on a \"TAH Request\" call, customer wellbeing, Acknowledge occasion (Wishing). Focus on this consistently across calls."},
+      {cat:"sales", label:"Sales Closure", text:"Sales Closure — flagged in 1 of 12 calls this month. Example: on a \"TAH Delay\" call, jewellery Recommendation/ Offer Alternatives. Focus on this consistently across calls."},
+    ],
+    cases:[
+      {query:"Order Status", score:93, comment:"AOI — Soft Skills: Personalization - taking Cx name atleast 3 times max 4. AOI — Closing: Further Assistance."},
+      {query:"Order Status", score:93, comment:"AOI — Soft Skills: Interruption. AOI — Closing: Further Assistance."},
+      {query:"TAH Delay", score:100, comment:"Good work!!"},
+      {query:"TAH Delay", score:100, comment:"Good work!!"},
+      {query:"TAH Request", score:90, comment:"AOI — Soft Skills: Tone of the JC (Pitch and pace), Failed to portray empathy when necessary."},
+      {query:"TAH Delay", score:80, comment:"AOI — Sales Closure: Jewellery Recommendation/ Offer Alternatives. AOI — Soft Skills: Failed to portray empathy when necessary."},
+      {query:"TAH Request", score:90, comment:"AOI — Soft Skills: Personalization - taking Cx name atleast 3 times max 4, Interruption."},
+      {query:"TAH Delay", score:100, comment:"Good work!!"},
+      {query:"TAH Request", score:100, comment:"Good work!!"},
+      {query:"TAH Request", score:80, comment:"AOI — Opening: Customer wellbeing, Acknowledge occasion (Wishing). AOI — Probing: One view Probing."},
+      {query:"TAH Request", score:88, comment:"AOI — Opening: Acknowledge occasion (Wishing). AOI — Soft Skills: Personalization - taking Cx name atleast 3 times max 4, Interruption."},
+      {query:"TAH Request", score:95, comment:"AOI — Soft Skills: Personalization - taking Cx name atleast 3 times max 4."},
+    ],
+    paramCaseMap:{open:[9, 10], prob:[9], sales:[5], ss:[0, 1, 4, 5, 6, 10, 11], close:[0, 1], fu:[]}
+  },
+  saniya: {
+    name:"Saniya_S", initials:"SS", color:"#dc2626",
+    cq:89, audits:12, ncf:1, totalErrors:5,
+    params:{open:1, prob:1, sales:1, ss:2, close:0, fu:0},
+    aois:[
+      {cat:"ss", label:"Soft Skills", text:"Soft Skills — flagged in 2 of 12 calls this month. Example: on a \"TAH Request\" call, assurances and acknowledgement (using Positive phrases). Focus on this consistently across calls."},
+      {cat:"sales", label:"Sales Closure", text:"Sales Closure — flagged in 1 of 12 calls this month."},
+      {cat:"prob", label:"Probing", text:"Probing — flagged in 1 of 12 calls this month. Example: on a \"TAH Request\" call, one view Probing. Focus on this consistently across calls."},
+      {cat:"open", label:"Opening", text:"Opening — flagged in 1 of 12 calls this month. Example: on a \"TAH Request\" call, acknowledge occasion (Wishing). Focus on this consistently across calls."},
+    ],
+    cases:[
+      {query:"PoP - Redemption", score:0, comment:"NCF — Sales Closure needs improvement."},
+      {query:"TAH Request", score:100, comment:"Good work!!"},
+      {query:"TAH Delay", score:100, comment:"Good work!!"},
+      {query:"TAH Request", score:85, comment:"AOI — Probing: One view Probing."},
+      {query:"TAH Request", score:100, comment:"Good work!!"},
+      {query:"TAH Request", score:95, comment:"AOI — Soft Skills: Assurances and acknowledgement (using Positive phrases)."},
+      {query:"TAH Request", score:98, comment:"AOI — Opening: Acknowledge occasion (Wishing)."},
+      {query:"TAH Request", score:100, comment:"Good work!!"},
+      {query:"TAH Request", score:95, comment:"AOI — Soft Skills: Interruption."},
+      {query:"TAH Request", score:100, comment:"Good work!!"},
+      {query:"TAH Request", score:100, comment:"Good work!!"},
+      {query:"TAH / Clive Status", score:100, comment:"Good work!!"},
+    ],
+    paramCaseMap:{open:[6], prob:[3], sales:[0], ss:[5, 8], close:[], fu:[]}
+  },
+  meher: {
+    name:"Meher_S", initials:"MS", color:"#7c3aed",
+    cq:89, audits:12, ncf:0, totalErrors:15,
+    params:{open:1, prob:1, sales:3, ss:8, close:2, fu:0},
+    aois:[
+      {cat:"ss", label:"Soft Skills", text:"Soft Skills — flagged in 8 of 12 calls this month. Example: on a \"TAH Request\" call, personalization - taking Cx name atleast 3 times max 4, Tone of the JC (Pitch and pace). Focus on this consistently across calls."},
+      {cat:"sales", label:"Sales Closure", text:"Sales Closure — flagged in 3 of 12 calls this month. Example: on a \"TAH Request\" call, attracting towards sales(Sales closure)Talking about 'xCL''Offers''PoP ''Coupons' 'New Collections' etc Pitching other service when relevant. Focus on this consistently across calls."},
+      {cat:"close", label:"Closing", text:"Closing — flagged in 2 of 12 calls this month. Example: on a \"TAH Request\" call, further Assistance. Focus on this consistently across calls."},
+      {cat:"prob", label:"Probing", text:"Probing — flagged in 1 of 12 calls this month. Example: on a \"TAH Request\" call, one view Probing. Focus on this consistently across calls."},
+    ],
+    cases:[
+      {query:"TAH Request", score:90, comment:"AOI — Soft Skills: Personalization - taking Cx name atleast 3 times max 4, Tone of the JC (Pitch and pace)."},
+      {query:"TAH Request", score:80, comment:"AOI — Sales Closure: Jewellery Recommendation/ Offer Alternatives. AOI — Soft Skills: Tone of the JC (Pitch and pace)."},
+      {query:"TAH Request", score:93, comment:"AOI — Soft Skills: Personalization - taking Cx name atleast 3 times max 4. AOI — Closing: Further Assistance."},
+      {query:"TAH Request", score:75, comment:"AOI — Sales Closure: Attracting towards sales(Sales closure)Talking about 'xCL''Offers''PoP ''Coupons' 'New Collections' etc Pitching other service when relevant. AOI — Soft Skills: Personalization - taking Cx name atleast 3 times max 4, Tone of the JC (Pitch and pace)."},
+      {query:"TAH Request", score:80, comment:"AOI — Probing: One view Probing. AOI — Soft Skills: Personalization - taking Cx name atleast 3 times max 4."},
+      {query:"TAH Request", score:90, comment:"AOI — Soft Skills: Personalization - taking Cx name atleast 3 times max 4, Tone of the JC (Pitch and pace)."},
+      {query:"TAH Request", score:98, comment:"AOI — Opening: Acknowledge occasion (Wishing)."},
+      {query:"TAH Delay", score:100, comment:"Good work!!"},
+      {query:"SKU related query", score:90, comment:"AOI — Soft Skills: Personalization - taking Cx name atleast 3 times max 4, Grammatical errors and language."},
+      {query:"Jewellery Selection", score:93, comment:"AOI — Soft Skills: Personalization - taking Cx name atleast 3 times max 4. AOI — Closing: Did the interaction ended well?."},
+      {query:"Jewellery Selection", score:85, comment:"AOI — Sales Closure: Attracting towards sales(Sales closure)Talking about 'xCL''Offers''PoP ''Coupons' 'New Collections' etc Pitching other service when relevant."},
+      {query:"SKU related query", score:100, comment:"Good work!!"},
+    ],
+    paramCaseMap:{open:[6], prob:[4], sales:[1, 3, 10], ss:[0, 1, 2, 3, 4, 5, 8, 9], close:[2, 9], fu:[]}
+  },
+  kanchan: {
+    name:"Kanchan_S", initials:"KS", color:"#ea580c",
+    cq:85, audits:12, ncf:0, totalErrors:17,
+    params:{open:1, prob:3, sales:2, ss:8, close:3, fu:0},
+    aois:[
+      {cat:"ss", label:"Soft Skills", text:"Soft Skills — flagged in 8 of 12 calls this month. Example: on a \"TAH Request\" call, personalization - taking Cx name atleast 3 times max 4. Focus on this consistently across calls."},
+      {cat:"close", label:"Closing", text:"Closing — flagged in 3 of 12 calls this month. Example: on a \"TAH Request\" call, further Assistance. Focus on this consistently across calls."},
+      {cat:"prob", label:"Probing", text:"Probing — flagged in 3 of 12 calls this month. Example: on a \"TAH Request\" call, one view Probing. Focus on this consistently across calls."},
+      {cat:"sales", label:"Sales Closure", text:"Sales Closure — flagged in 2 of 12 calls this month. Example: on a \"TAH Request\" call, attracting towards sales(Sales closure)Talking about 'xCL''Offers''PoP ''Coupons' 'New Collections' etc Pitching other service when relevant. Focus on this consistently across calls."},
+    ],
+    cases:[
+      {query:"TAH / Clive Status", score:100, comment:"Good work!!"},
+      {query:"TAH Delay", score:100, comment:"Good work!!"},
+      {query:"TAH Request", score:73, comment:"AOI — Sales Closure: Attracting towards sales(Sales closure)Talking about 'xCL''Offers''PoP ''Coupons' 'New Collections' etc Pitching other service when relevant. AOI — Soft Skills: Assurances and acknowledgement (using Positive phrases), Failed to portray empathy when necessary. AOI — Closing: Further Assistance."},
+      {query:"TAH Request", score:40, comment:"AOI — Probing: Discovery Questions (Identifying the need of customer - 'Jewellery' 'Delivery' & 'Payment'). AOI — Sales Closure: Attracting towards sales(Sales closure)Talking about 'xCL''Offers''PoP ''Coupons' 'New Collections' etc Pitching other service when relevant, Giving Complete and Correct Solution."},
+      {query:"TAH Request", score:95, comment:"AOI — Soft Skills: Personalization - taking Cx name atleast 3 times max 4."},
+      {query:"TAH Request", score:80, comment:"AOI — Probing: One view Probing. AOI — Soft Skills: Personalization - taking Cx name atleast 3 times max 4."},
+      {query:"TAH Request", score:93, comment:"AOI — Soft Skills: Personalization - taking Cx name atleast 3 times max 4. AOI — Closing: Further Assistance."},
+      {query:"TAH Request", score:65, comment:"AOI — Probing: One view Probing. AOI — Soft Skills: Personalization - taking Cx name atleast 3 times max 4."},
+      {query:"TAH Request", score:93, comment:"AOI — Soft Skills: Personalization - taking Cx name atleast 3 times max 4. AOI — Closing: Further Assistance."},
+      {query:"TAH Request", score:93, comment:"AOI — Opening: Delay in Greeting the customer. AOI — Soft Skills: Personalization - taking Cx name atleast 3 times max 4."},
+      {query:"Jewellery Selection", score:100, comment:"Good work!!"},
+      {query:"SKU related query", score:95, comment:"AOI — Soft Skills: Personalization - taking Cx name atleast 3 times max 4."},
+    ],
+    paramCaseMap:{open:[9], prob:[3, 5, 7], sales:[2, 3], ss:[2, 4, 5, 6, 7, 8, 9, 11], close:[2, 6, 8], fu:[]}
+  }
+};
+
+const PARAM_LABELS = {open:"Opening", prob:"Probing", sales:"Sales Closure", ss:"Soft Skills", close:"Closing", fu:"Follow Up"};
+const PARAM_COLORS = {open:"#0891b2", prob:"#2563eb", sales:"#dc2626", ss:"#ea580c", close:"#7c3aed", fu:"#16a34a"};
